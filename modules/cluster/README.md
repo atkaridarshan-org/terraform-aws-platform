@@ -14,7 +14,7 @@ Annotate each service account with `eks.amazonaws.com/role-arn` and the ARN from
 
 ```hcl
 module "cluster" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/cluster?ref=v0.1.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/cluster?ref=v0.2.0"
 
   name                     = "platform"
   kubernetes_version       = "1.36"
@@ -22,7 +22,7 @@ module "cluster" {
   private_subnet_ids       = module.network.private_subnet_ids
   control_plane_subnet_ids = module.network.intra_subnet_ids
   api_allowed_cidrs        = ["203.0.113.10/32"]
-  admin_principal_arns     = ["arn:aws:iam::111122223333:role/platform-admin"]
+  admin_principal_arns     = { platform-admin = "arn:aws:iam::111122223333:role/platform-admin" }
   hosted_zone              = "example.com"
   domain                   = "platform.example.com"
 }
@@ -35,7 +35,7 @@ Only the listed admins can use the cluster. The identity that creates it gets no
 
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
-| admin\_principal\_arns | IAM roles or users that become cluster admins. Include the one that runs Terraform, because installing Argo CD needs it | `set(string)` | n/a | yes |
+| admin\_principal\_arns | Name => IAM role or user that becomes a cluster admin. Include the one that runs Terraform, because installing Argo CD needs it. Renaming an entry removes and recreates that access | `map(string)` | n/a | yes |
 | api\_allowed\_cidrs | Networks that may reach the public Kubernetes API endpoint, for example your IP address as a /32 | `list(string)` | n/a | yes |
 | control\_plane\_subnet\_ids | Subnets for the network interfaces of the control plane, in at least two availability zones | `list(string)` | n/a | yes |
 | domain | Domain the platform owns inside the zone; every app gets <app>.<domain> | `string` | n/a | yes |

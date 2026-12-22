@@ -29,8 +29,8 @@ variable "api_allowed_cidrs" {
 }
 
 variable "admin_principal_arns" {
-  type        = set(string)
-  description = "IAM roles or users that become cluster admins, including the one that runs Terraform"
+  type        = map(string)
+  description = "Name => IAM role or user that becomes a cluster admin, including the one that runs Terraform"
 }
 
 variable "hosted_zone" {

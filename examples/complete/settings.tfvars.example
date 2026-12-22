@@ -12,9 +12,11 @@ kubernetes_version = "1.36"
 # Your public IP: curl -s https://checkip.amazonaws.com
 api_allowed_cidrs = ["203.0.113.10/32"]
 
-# Cluster admins, including whoever runs Terraform. For a role, use arn:aws:iam::...:role/..., not the
+# Name => cluster admin, including whoever runs Terraform. For a role, use arn:aws:iam::...:role/..., not the
 # arn:aws:sts::...:assumed-role/... that "aws sts get-caller-identity" prints.
-admin_principal_arns = ["arn:aws:iam::111122223333:role/platform-admin"]
+admin_principal_arns = {
+  platform-admin = "arn:aws:iam::111122223333:role/platform-admin"
+}
 
 # true costs less; false keeps outbound traffic working when a zone fails, so use it for production
 single_nat_gateway = true

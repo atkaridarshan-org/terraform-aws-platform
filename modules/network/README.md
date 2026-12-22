@@ -6,7 +6,7 @@ By default every zone has its own NAT gateway, so a failing zone does not cut th
 
 ```hcl
 module "network" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/network?ref=v0.1.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/network?ref=v0.2.0"
 
   name = "platform"
 }
