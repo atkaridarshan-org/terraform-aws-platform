@@ -36,7 +36,7 @@ Terraform creates what lives in AWS and installs Argo CD. Everything else in the
 All modules are released together, as one Git tag. Always use a tag, never `main`:
 
 ```hcl
-source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/network?ref=v0.2.0"
+source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/network?ref=v0.3.0"
 ```
 
 Until v1.0.0, a minor version can contain breaking changes. The [releases](https://github.com/atkaridarshan-org/terraform-aws-platform/releases) say what changed.

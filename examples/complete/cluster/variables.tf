@@ -43,6 +43,12 @@ variable "domain" {
   description = "Domain the platform owns inside the zone; every app gets <app>.<domain>"
 }
 
+variable "registry_arn" {
+  type        = string
+  description = "Image repositories this cluster reads, without the image name. Leave it out if this environment has the registry itself"
+  default     = null
+}
+
 variable "tags" {
   type        = map(string)
   description = "Tags for every resource"

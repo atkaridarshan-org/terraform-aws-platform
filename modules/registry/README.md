@@ -8,7 +8,7 @@ One ECR repository per image, and one IAM role per image that GitHub Actions use
 
 ```hcl
 module "registry" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/registry?ref=v0.2.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/registry?ref=v0.3.0"
 
   name = "platform"
   images = {
@@ -25,6 +25,8 @@ gh api repos/<owner>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefi
 
 An AWS account can have only one identity provider for GitHub. If yours already has it, set `create_github_oidc_provider = false`.
 
+If a cluster in another AWS account runs these images, list that account in `pull_account_ids`. It can then pull and list images, but not push. In that account, a role still needs permission of its own, which EKS nodes from the [cluster](../cluster) module have.
+
 <!-- BEGIN_TF_DOCS -->
 ## Inputs
 
@@ -34,6 +36,7 @@ An AWS account can have only one identity provider for GitHub. If yours already 
 | images | Image name => how GitHub identifies the repo that may push it, for example repo:my-org/my-service. The README says how to look it up | `map(string)` | n/a | yes |
 | name | Platform name. Repositories are called <name>/<image> and roles <name>-push-<image> | `string` | n/a | yes |
 | permissions\_boundary\_arn | Permissions boundary for every role. Only needed if your AWS account requires one | `string` | `null` | no |
+| pull\_account\_ids | Other AWS accounts whose clusters may pull these images, for example the non-prod account | `list(string)` | `[]` | no |
 
 ## Outputs
 

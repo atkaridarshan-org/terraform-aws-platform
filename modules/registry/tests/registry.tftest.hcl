@@ -51,3 +51,45 @@ run "wildcard_repo_is_refused" {
 
   expect_failures = [var.images]
 }
+
+run "other_accounts_cannot_pull_by_default" {
+  command = plan
+
+  assert {
+    condition     = length(aws_ecr_repository_policy.pull) == 0
+    error_message = "Without pull_account_ids, no other account may have access."
+  }
+}
+
+run "named_accounts_can_pull_but_not_push" {
+  command = plan
+
+  variables {
+    pull_account_ids = ["444455556666"]
+  }
+
+  assert {
+    condition     = keys(aws_ecr_repository_policy.pull) == ["orders"]
+    error_message = "Every repository needs the policy."
+  }
+
+  assert {
+    condition     = tolist(data.aws_iam_policy_document.pull[0].statement[0].principals)[0].identifiers == toset(["arn:aws:iam::444455556666:root"])
+    error_message = "Only the named account may pull."
+  }
+
+  assert {
+    condition     = length(setintersection(data.aws_iam_policy_document.pull[0].statement[0].actions, ["ecr:PutImage", "ecr:InitiateLayerUpload", "ecr:UploadLayerPart", "ecr:CompleteLayerUpload"])) == 0
+    error_message = "Other accounts must never push."
+  }
+}
+
+run "wrong_account_id_is_refused" {
+  command = plan
+
+  variables {
+    pull_account_ids = ["my-account"]
+  }
+
+  expect_failures = [var.pull_account_ids]
+}

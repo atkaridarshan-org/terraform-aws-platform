@@ -18,6 +18,12 @@ variable "images" {
   description = "Image name => how GitHub identifies the repo that may push it"
 }
 
+variable "pull_account_ids" {
+  type        = list(string)
+  description = "Other AWS accounts whose clusters may pull these images"
+  default     = []
+}
+
 variable "create_github_oidc_provider" {
   type        = bool
   description = "Set to false if the account already has an identity provider for GitHub Actions"

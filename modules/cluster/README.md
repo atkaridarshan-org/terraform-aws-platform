@@ -14,7 +14,7 @@ Annotate each service account with `eks.amazonaws.com/role-arn` and the ARN from
 
 ```hcl
 module "cluster" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/cluster?ref=v0.2.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/cluster?ref=v0.3.0"
 
   name                     = "platform"
   kubernetes_version       = "1.36"

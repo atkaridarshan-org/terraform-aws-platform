@@ -14,6 +14,17 @@ variable "images" {
   }
 }
 
+variable "pull_account_ids" {
+  type        = list(string)
+  description = "Other AWS accounts whose clusters may pull these images, for example the non-prod account"
+  default     = []
+
+  validation {
+    condition     = alltrue([for id in var.pull_account_ids : can(regex("^[0-9]{12}$", id))])
+    error_message = "Each AWS account ID has 12 digits."
+  }
+}
+
 variable "create_github_oidc_provider" {
   type        = bool
   description = "Create the account's identity provider for GitHub Actions. Set to false if the account already has one"
