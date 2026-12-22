@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  # Community modules and the example's lock files. Chart versions in modules/argocd are not covered.
+  - package-ecosystem: terraform
+    directories:
+      - /modules/*
+      - /examples/complete/*
+    schedule:
+      interval: weekly
+    groups:
+      terraform:
+        patterns: ["*"]

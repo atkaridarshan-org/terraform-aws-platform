@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: The example must use this release
+        run: |
+          if grep -rnE '\?ref=v' examples README.md modules --include='*.tf' --include='*.md' | grep -vF "?ref=${GITHUB_REF_NAME}\""; then
+            echo "::error::The lines above use another version than ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+
+  release:
+    needs: check
+    uses: atkaridarshan-org/ci-workflows/.github/workflows/github-release.yml@v2
+    permissions:
+      contents: write

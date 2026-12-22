@@ -1,0 +1,14 @@
+# Findings that are deliberate, each limited to the place it was decided for.
+misconfigurations:
+  - id: AWS-0039
+    paths: ["**/terraform-aws-modules/eks/**"]
+    statement: EKS encrypts all Kubernetes API data by default, with a key that AWS owns.
+  - id: AWS-0040
+    paths: ["**/terraform-aws-modules/eks/**"]
+    statement: The public endpoint only accepts the networks in api_allowed_cidrs, which cannot be the whole internet.
+  - id: AWS-0104
+    paths: ["**/terraform-aws-modules/eks/**"]
+    statement: Nodes have to reach image registries and AWS APIs, whose addresses change.
+  - id: AWS-0132
+    paths: ["examples/complete/bootstrap/**", "examples/complete/backups/**"]
+    statement: Encrypted with S3-managed keys. A customer-managed key adds a monthly cost and a key that must never be lost.
