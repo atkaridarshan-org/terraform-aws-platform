@@ -1,0 +1,3 @@
+site_name: AWS platform modules
+plugins:
+  - techdocs-core

@@ -1,0 +1,15 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: terraform-aws-platform
+  title: AWS platform modules
+  description: Terraform modules for an EKS platform on AWS, with a complete example
+  annotations:
+    github.com/project-slug: atkaridarshan-org/terraform-aws-platform
+    backstage.io/techdocs-ref: dir:.
+  tags: [terraform, aws]
+spec:
+  type: terraform-module
+  lifecycle: experimental
+  owner: platform-team
+  system: platform
