@@ -1,0 +1,12 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.DS_Store
+
+# Only the example has lock files; Terraform ignores those of modules
+modules/**/.terraform.lock.hcl
+
+# Never real settings in this public repo
+*.tfvars
+backend.hcl
