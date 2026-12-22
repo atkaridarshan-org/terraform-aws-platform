@@ -1,12 +1,12 @@
 module "network" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/network?ref=v0.1.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/network?ref=v0.2.0"
 
   name               = var.name
   single_nat_gateway = var.single_nat_gateway
 }
 
 module "cluster" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/cluster?ref=v0.1.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/cluster?ref=v0.2.0"
 
   name                     = var.name
   kubernetes_version       = var.kubernetes_version
@@ -29,7 +29,7 @@ data "aws_iam_policy_document" "my_service_backup" {
 }
 
 module "my_service_backup_role" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/irsa-role?ref=v0.1.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/irsa-role?ref=v0.2.0"
 
   name              = "${var.name}-backup-my-service"
   oidc_provider_arn = module.cluster.oidc_provider_arn

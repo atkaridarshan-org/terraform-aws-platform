@@ -4,7 +4,7 @@ An IAM role that exactly one Kubernetes service account can use (IRSA: IAM Roles
 
 ```hcl
 module "orders_role" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/irsa-role?ref=v0.1.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/irsa-role?ref=v0.2.0"
 
   name              = "platform-orders"
   oidc_provider_arn = module.cluster.oidc_provider_arn

@@ -8,7 +8,7 @@ One ECR repository per image, and one IAM role per image that GitHub Actions use
 
 ```hcl
 module "registry" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/registry?ref=v0.1.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/registry?ref=v0.2.0"
 
   name = "platform"
   images = {

@@ -34,11 +34,11 @@ variable "api_allowed_cidrs" {
 }
 
 variable "admin_principal_arns" {
-  type        = set(string)
-  description = "IAM roles or users that become cluster admins. Include the one that runs Terraform, because installing Argo CD needs it"
+  type        = map(string)
+  description = "Name => IAM role or user that becomes a cluster admin. Include the one that runs Terraform, because installing Argo CD needs it. Renaming an entry removes and recreates that access"
 
   validation {
-    condition     = length(var.admin_principal_arns) > 0 && alltrue([for arn in var.admin_principal_arns : can(regex("^arn:aws:iam::[0-9]{12}:(role|user)/", arn))])
+    condition     = length(var.admin_principal_arns) > 0 && alltrue([for arn in values(var.admin_principal_arns) : can(regex("^arn:aws:iam::[0-9]{12}:(role|user)/", arn))])
     error_message = "Set at least one IAM role or user ARN. For a session (arn:aws:sts::...:assumed-role/...), use the ARN of its role."
   }
 }

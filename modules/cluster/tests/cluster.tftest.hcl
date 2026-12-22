@@ -17,7 +17,7 @@ variables {
   private_subnet_ids       = ["subnet-00000000000000001", "subnet-00000000000000002"]
   control_plane_subnet_ids = ["subnet-00000000000000003", "subnet-00000000000000004"]
   api_allowed_cidrs        = ["203.0.113.10/32"]
-  admin_principal_arns     = ["arn:aws:iam::111122223333:role/platform-admin"]
+  admin_principal_arns     = { platform-admin = "arn:aws:iam::111122223333:role/platform-admin" }
   hosted_zone              = "example.com"
   domain                   = "platform.example.com"
 }
@@ -26,7 +26,7 @@ run "defaults" {
   command = plan
 
   assert {
-    condition     = toset(keys(module.eks.access_entries)) == toset(["arn:aws:iam::111122223333:role/platform-admin"])
+    condition     = toset(keys(module.eks.access_entries)) == toset(["platform-admin"])
     error_message = "The cluster must have exactly the listed admins, and not its creator."
   }
 
@@ -56,7 +56,7 @@ run "session_arn_is_refused_as_admin" {
   command = plan
 
   variables {
-    admin_principal_arns = ["arn:aws:sts::111122223333:assumed-role/platform-admin/me"]
+    admin_principal_arns = { me = "arn:aws:sts::111122223333:assumed-role/platform-admin/me" }
   }
 
   expect_failures = [var.admin_principal_arns]

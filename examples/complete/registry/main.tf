@@ -2,7 +2,7 @@
 # A separate stack so that tearing down the cluster never deletes images.
 
 module "registry" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/registry?ref=v0.1.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/registry?ref=v0.2.0"
 
   name                        = var.name
   images                      = var.images

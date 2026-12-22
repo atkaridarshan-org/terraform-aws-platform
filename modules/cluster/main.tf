@@ -16,7 +16,7 @@ module "eks" {
   # Named admins only. Whoever creates the cluster gets no access from that alone.
   enable_cluster_creator_admin_permissions = false
   access_entries = {
-    for arn in var.admin_principal_arns : arn => {
+    for name, arn in var.admin_principal_arns : name => {
       principal_arn = arn
       policy_associations = {
         admin = {
