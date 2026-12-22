@@ -1,0 +1,36 @@
+# Copy to settings.tfvars. Shared by every stack.
+region     = "us-east-1"
+account_id = "111122223333"
+name       = "platform"
+
+# The hosted zone must already exist in Route 53
+hosted_zone = "example.com"
+domain      = "platform.example.com"
+
+kubernetes_version = "1.36"
+
+# Your public IP: curl -s https://checkip.amazonaws.com
+api_allowed_cidrs = ["203.0.113.10/32"]
+
+# Cluster admins, including whoever runs Terraform. For a role, use arn:aws:iam::...:role/..., not the
+# arn:aws:sts::...:assumed-role/... that "aws sts get-caller-identity" prints.
+admin_principal_arns = ["arn:aws:iam::111122223333:role/platform-admin"]
+
+# true costs less; false keeps outbound traffic working when a zone fails, so use it for production
+single_nat_gateway = true
+
+# Image name => GitHub repo that may push it. Look the value up with:
+#   gh api repos/<owner>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefix
+images = {
+  my-service = "repo:my-org/my-service"
+}
+
+# An AWS account can have only one identity provider for GitHub Actions. If this command already lists
+# token.actions.githubusercontent.com, set this to false: aws iam list-open-id-connect-providers
+create_github_oidc_provider = true
+
+gitops_repo_url = "https://github.com/my-org/platform-gitops.git"
+
+tags = {
+  ManagedBy = "Terraform"
+}
