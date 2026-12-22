@@ -31,7 +31,15 @@ images = {
 # token.actions.githubusercontent.com, set this to false: aws iam list-open-id-connect-providers
 create_github_oidc_provider = true
 
+# Only for the environment that has the registry: other AWS accounts whose clusters pull from it
+# pull_account_ids = ["444455556666"]
+
+# Only for the other environments: the registry they pull from, as arn:aws:ecr:<region>:<account>:repository/<name>
+# registry_arn = "arn:aws:ecr:us-east-1:111122223333:repository/platform-prod"
+
 gitops_repo_url = "https://github.com/my-org/platform-gitops.git"
+# The folder in that repo that this cluster follows, for example clusters/prod/bootstrap
+gitops_path = "bootstrap"
 
 tags = {
   ManagedBy = "Terraform"

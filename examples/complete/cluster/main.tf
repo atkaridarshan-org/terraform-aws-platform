@@ -1,12 +1,12 @@
 module "network" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/network?ref=v0.2.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/network?ref=v0.3.0"
 
   name               = var.name
   single_nat_gateway = var.single_nat_gateway
 }
 
 module "cluster" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/cluster?ref=v0.2.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/cluster?ref=v0.3.0"
 
   name                     = var.name
   kubernetes_version       = var.kubernetes_version
@@ -19,6 +19,45 @@ module "cluster" {
   domain                   = var.domain
 }
 
+# Kargo looks for new images and Kyverno checks their signatures, so both read the registry.
+# Remove the ones this cluster does not run.
+locals {
+  registry_arn = coalesce(var.registry_arn, "arn:aws:ecr:${var.region}:${var.account_id}:repository/${var.name}")
+}
+
+data "aws_iam_policy_document" "registry_read" {
+  statement {
+    actions   = ["ecr:GetAuthorizationToken"]
+    resources = ["*"]
+  }
+
+  statement {
+    actions = [
+      "ecr:BatchCheckLayerAvailability",
+      "ecr:BatchGetImage",
+      "ecr:DescribeImages",
+      "ecr:DescribeRepositories",
+      "ecr:GetDownloadUrlForLayer",
+      "ecr:ListImages",
+    ]
+    resources = ["${local.registry_arn}/*"]
+  }
+}
+
+module "registry_reader_role" {
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/irsa-role?ref=v0.3.0"
+  for_each = {
+    kargo   = "kargo-controller"
+    kyverno = "kyverno-admission-controller"
+  }
+
+  name              = "${var.name}-registry-${each.key}"
+  oidc_provider_arn = module.cluster.oidc_provider_arn
+  namespace         = each.key
+  service_account   = each.value
+  policy_json       = data.aws_iam_policy_document.registry_read.json
+}
+
 # AWS access for one of your own workloads: a backup job that may add files under its own prefix,
 # but not read, list or delete. Copy this pair for every workload that needs AWS, or remove it.
 data "aws_iam_policy_document" "my_service_backup" {
@@ -29,7 +68,7 @@ data "aws_iam_policy_document" "my_service_backup" {
 }
 
 module "my_service_backup_role" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/irsa-role?ref=v0.2.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/irsa-role?ref=v0.3.0"
 
   name              = "${var.name}-backup-my-service"
   oidc_provider_arn = module.cluster.oidc_provider_arn

@@ -22,3 +22,9 @@ variable "gitops_repo_url" {
   type        = string
   description = "Git repo that describes everything else in the cluster"
 }
+
+variable "gitops_path" {
+  type        = string
+  description = "Folder in that repo that holds this cluster's first Applications"
+  default     = "bootstrap"
+}

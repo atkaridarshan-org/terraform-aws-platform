@@ -4,7 +4,7 @@ Installs Argo CD and one root Application that follows your GitOps repo. From th
 
 ```hcl
 module "argocd" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/argocd?ref=v0.2.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/argocd?ref=v0.3.0"
 
   domain          = "platform.example.com"
   gitops_repo_url = "https://github.com/my-org/platform-gitops.git"

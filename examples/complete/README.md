@@ -21,7 +21,7 @@ Each folder has its own state file, so a mistake in one cannot destroy another.
 - Terraform 1.11 or later, the AWS CLI and kubectl. The teardown script also needs jq.
 - AWS credentials in the environment, for example `export AWS_PROFILE=...`, for a role that may create IAM roles, VPCs and EKS clusters. Regions in AWS GovCloud and China are not supported.
 - A public hosted zone in Route 53.
-- A Git repo for Argo CD to follow, with at least one Application or manifest in its `bootstrap` folder.
+- A Git repo for Argo CD to follow, with at least one Application or manifest in the folder that `gitops_path` names.
 
 ## Settings
 
@@ -74,11 +74,19 @@ Read each plan before you confirm it.
 
 5. Put the outputs of `cluster/` (VPC ID, certificate ARN, role ARNs) into the values of your GitOps repo.
 
-You now have a cluster with Argo CD. The load balancer controller, ExternalDNS and the autoscaler are yours to install from the GitOps repo; [the cluster module](../../modules/cluster) lists the names they must use.
+You now have a cluster with Argo CD. The load balancer controller, ExternalDNS and the autoscaler are yours to install from the GitOps repo; [the cluster module](../../modules/cluster) lists the names they must use. If you also run Kargo or Kyverno, their roles are in `cluster/main.tf`.
 
 ## Another environment
 
-Copy the folder again, with its own settings and its own state bucket, ideally in its own AWS account. Environments then share no state, and you can try a new module version in one before the other.
+The usual split is one cluster for prod and one for everything else, ideally in two AWS accounts. Copy the folder once for each, with its own `name`, `domain`, settings and state bucket. Environments then share no state, and you can try a new module version in non-prod before prod.
+
+Three settings connect them:
+
+- **One registry.** Prod must run exactly the image that was tested, so only one environment applies `registry/`. Use prod, so that it never depends on the other. List the other account there in `pull_account_ids`, and leave `registry/` out of the other copy.
+- **`registry_arn`** in the other environment points at that registry.
+- **`gitops_path`** gives each cluster its own folder in the GitOps repo, such as `clusters/prod/bootstrap`.
+
+In one AWS account this works too. The names must then differ, and `pull_account_ids` stays empty.
 
 ## For production
 

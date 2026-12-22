@@ -18,6 +18,8 @@ output "certificate_arn" {
 output "role_arns" {
   description = "Service account => value of its eks.amazonaws.com/role-arn annotation"
   value = merge(module.cluster.role_arns, {
-    my-service-backup = module.my_service_backup_role.arn
+    kargo-controller             = module.registry_reader_role["kargo"].arn
+    kyverno-admission-controller = module.registry_reader_role["kyverno"].arn
+    my-service-backup            = module.my_service_backup_role.arn
   })
 }
