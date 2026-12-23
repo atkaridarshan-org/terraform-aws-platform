@@ -2,7 +2,7 @@
 # A separate stack because its providers need a cluster that already exists.
 
 module "argocd" {
-  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/argocd?ref=v0.3.0"
+  source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/argocd?ref=v0.3.1"
 
   domain          = var.domain
   gitops_repo_url = var.gitops_repo_url
