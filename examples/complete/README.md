@@ -101,4 +101,4 @@ In one AWS account this works too. The names must then differ, and `pull_account
 scripts/teardown.sh
 ```
 
-It asks for the cluster name, then deletes load balancers, Argo CD and the cluster, **with all data in it**. The state bucket, images and backups stay. Load balancers go first because a controller created them outside Terraform, and they block the VPC from being deleted.
+It asks for the cluster name, then deletes DNS records, load balancers, Argo CD and the cluster, **with all data in it**. The state bucket, images and backups stay. DNS records and load balancers go first because controllers created them outside Terraform. Load balancers also block the VPC from being deleted.

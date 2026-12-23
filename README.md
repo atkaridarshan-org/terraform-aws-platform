@@ -4,7 +4,7 @@ Terraform modules for running a Kubernetes platform on AWS: a network, an EKS cl
 
 Owned by `platform-team`.
 
-> **Status: v0.x.** Every change is tested against a fake AWS provider. A full create and destroy of the example in a real account is still to be done, and v1.0.0 waits for it.
+> **Status: v0.x.** Every change is tested against a fake AWS provider. The network, cluster and Argo CD modules of v0.2.0 have also created, removed and rebuilt a live platform. A full create and destroy of the example in a real account is still to be done, and v1.0.0 waits for it.
 
 ## Start here
 
