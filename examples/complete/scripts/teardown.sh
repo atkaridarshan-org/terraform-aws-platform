@@ -9,7 +9,9 @@ cd "$(dirname "$0")/.."
 setting() { sed -nE "s/^$1 *= *\"([^\"]*)\".*/\1/p" settings.tfvars; }
 name=$(setting name)
 region=$(setting region)
-[[ -n "$name" && -n "$region" ]] || { echo "name or region missing in settings.tfvars" >&2; exit 1; }
+zone=$(setting hosted_zone)
+domain=$(setting domain)
+[[ -n "$name" && -n "$region" && -n "$zone" && -n "$domain" ]] || { echo "name, region, hosted_zone or domain missing in settings.tfvars" >&2; exit 1; }
 
 read -rp "This permanently destroys cluster '$name' and all data in it. Type the cluster name to continue: " answer
 [[ "$answer" == "$name" ]] || { echo "Aborted."; exit 1; }
@@ -22,6 +24,24 @@ aws eks update-kubeconfig --region "$region" --name "$name" >/dev/null
 
 echo "Pausing Argo CD so it does not recreate what is deleted next"
 kubectl -n argocd scale statefulset argocd-application-controller --replicas=0
+
+if kubectl get crd httproutes.gateway.networking.k8s.io >/dev/null 2>&1; then
+  # ExternalDNS removes the records of deleted routes, but only while it is still running
+  kubectl delete httproutes.gateway.networking.k8s.io --all -A --timeout=5m
+  zone_id=$(aws route53 list-hosted-zones-by-name --dns-name "$zone" --max-items 1 --query 'HostedZones[0].Id' --output text)
+  records() {
+    aws route53 list-resource-record-sets --hosted-zone-id "$zone_id" \
+      --query "ResourceRecordSets[?Type=='A' && ends_with(Name, '.$domain.')].Name" --output text
+  }
+  left=$(records)
+  for _ in {1..18}; do
+    [[ -z "$left" ]] && break
+    echo "Waiting for DNS records to disappear"
+    sleep 10
+    left=$(records)
+  done
+  [[ -z "$left" ]] || echo "DNS records still exist. Delete those that belong to this cluster: $left" >&2
+fi
 
 if kubectl get crd gateways.gateway.networking.k8s.io >/dev/null 2>&1; then
   kubectl delete gateways.gateway.networking.k8s.io --all -A --timeout=5m
