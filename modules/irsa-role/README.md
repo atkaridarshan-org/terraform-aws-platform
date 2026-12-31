@@ -2,6 +2,11 @@
 
 An IAM role that exactly one Kubernetes service account can use (IRSA: IAM Roles for Service Accounts). Pods get short-lived AWS credentials this way, so no access key has to be stored in the cluster.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/irsa-dark.svg">
+  <img src="../../docs/images/irsa-light.svg" alt="The orders pod shows AWS a token from the cluster. The IAM role accepts only the namespace orders with the service account orders, and AWS returns short-lived credentials. With them the pod calls an AWS service, within the policy of the role. A pod with another service account is refused." width="100%">
+</picture>
+
 ```hcl
 module "orders_role" {
   source = "git::https://github.com/atkaridarshan-org/terraform-aws-platform.git//modules/irsa-role?ref=v0.3.1"
